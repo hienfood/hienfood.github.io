@@ -104,11 +104,15 @@
   }
   okb.onclick = enable;
   document.getElementById('pushx').onclick = function () { hide(); try { localStorage.setItem('hp_push_x', String(Date.now())); } catch (e) {} };
+  /* Lưu đăng nhập ở trang này (bộ nhớ trong khung Google hay bị trình duyệt xóa) */
+  var KV = ['hrm_token', 'hrm_user', 'hrm_boot'];
   window.addEventListener('message', function (e) {
     if (!/\.googleusercontent\.com$/.test(String(e.origin).replace(/^https:\/\//, '').split('/')[0])) return;
     var d = e.data || {};
     if (!d.hp) return;
     src = e.source;
+    if (d.hp === 'kv-set' && KV.indexOf(d.k) >= 0) { try { if (d.v === null || d.v === undefined) localStorage.removeItem('hpkv_' + d.k); else localStorage.setItem('hpkv_' + d.k, String(d.v)); } catch (x) {} return; }
+    if (d.hp === 'kv-get') { var o = {}; KV.forEach(function (k) { try { o[k] = localStorage.getItem('hpkv_' + k); } catch (x) {} }); try { e.source.postMessage({ hp: 'kv', data: o }, e.origin); } catch (x) {} return; }
     if (d.hp === 'hello') { logged = true; state(); if (supported && perm() === 'granted') sendToken(); else maybeShow(); }
     else if (d.hp === 'enable') { try { localStorage.removeItem('hp_push_x'); } catch (x) {} if (supported && perm() === 'default') { maybeShow(); enable(); } else maybeShow(); }
     else if (d.hp === 'logout') { logged = false; hide(); }
