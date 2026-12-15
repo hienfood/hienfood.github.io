@@ -1,4 +1,4 @@
-/* Service worker nhận thông báo đẩy (Firebase Cloud Messaging) cho Nướng Hạnh Phúc */
+/* Service worker nhận thông báo đẩy (Firebase Cloud Messaging) cho Hiên */
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
 
@@ -13,7 +13,7 @@ firebase.initializeApp({
 
 firebase.messaging().onBackgroundMessage(function (p) {
   var d = (p && p.data) || {};
-  return self.registration.showNotification(d.title || 'Nướng Hạnh Phúc', {
+  return self.registration.showNotification(d.title || 'Hiên', {
     body: d.body || '', icon: '/icon-192.png', badge: '/icon-192.png',
     tag: d.tag || undefined, renotify: !!d.tag, data: { link: d.link || '/' }
   });

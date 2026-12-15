@@ -1,11 +1,11 @@
 {
-  "name": "Nướng Hạnh Phúc",
-  "short_name": "Hạnh Phúc",
+  "name": "Hiên",
+  "short_name": "Hiên",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#c0392b",
+  "background_color": "#f6f1e8",
+  "theme_color": "#8a2e17",
   "lang": "vi",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

@@ -3,33 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nướng Hạnh Phúc</title>
-<meta name="theme-color" content="#c0392b">
-<meta name="apple-mobile-web-app-title" content="Hạnh Phúc">
+<title>Hiên</title>
+<meta name="theme-color" content="#8a2e17">
+<meta name="apple-mobile-web-app-title" content="Hiên">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/icon-192.png">
 <style>
-  html,body{margin:0;height:100%;background:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  html,body{margin:0;height:100%;background:#f6f1e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  #wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#555;background:#fff;transition:opacity .3s}
+  #wait{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#6b5a50;background:#f6f1e8;transition:opacity .3s}
   #wait.hide{opacity:0;pointer-events:none}
-  .spin{width:36px;height:36px;border:4px solid #eee;border-top-color:#c0392b;border-radius:50%;animation:s 1s linear infinite}
+  .spin{width:36px;height:36px;border:4px solid #eadfd3;border-top-color:#8a2e17;border-radius:50%;animation:s 1s linear infinite}
   @keyframes s{to{transform:rotate(360deg)}}
-  #wait a{color:#c0392b;font-size:14px;display:none}
+  #wait a{color:#8a2e17;font-size:14px;display:none}
   #wait.slow a{display:block}
-  #pushbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9;display:none;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:#1f2937;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.35}
+  #pushbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9;display:none;align-items:center;gap:10px;padding:12px 12px 12px 14px;background:#2a1611;color:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;line-height:1.35}
   #pushbar.show{display:flex}
   #pushbar .t{flex:1}
   #pushbar button{border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
-  #pushbar .ok{background:#c0392b;color:#fff;white-space:nowrap}
+  #pushbar .ok{background:#8a2e17;color:#fff;white-space:nowrap}
   #pushbar .x{background:transparent;color:#bbb;padding:6px 8px;font-size:18px}
 </style>
 </head>
 <body>
-<div id="wait"><div class="spin"></div><div>Đang mở Nướng Hạnh Phúc…</div><a id="direct" href="#">Chậm quá? Bấm vào đây để mở trực tiếp</a></div>
+<div id="wait"><div class="spin"></div><div>Đang mở Hiên…</div><a id="direct" href="#">Chậm quá? Bấm vào đây để mở trực tiếp</a></div>
 <script>
   // MODE: 'embed' = giữ địa chỉ ngắn trên thanh địa chỉ; 'redirect' = chuyển thẳng sang link Google.
   var MODE = 'embed';
@@ -42,7 +42,7 @@
   } else {
     var f = document.createElement('iframe');
     f.id = 'app';
-    f.title = 'Nướng Hạnh Phúc';
+    f.title = 'Hiên';
     f.src = target;
     f.allow = 'camera *; geolocation *; microphone *; clipboard-read *; clipboard-write *; fullscreen *';
     f.setAttribute('allowfullscreen', '');
@@ -76,7 +76,7 @@
       var m = firebase.messaging();
       m.onMessage(function (p) {
         var d = (p && p.data) || {};
-        reg().then(function (r) { r.showNotification(d.title || 'Nướng Hạnh Phúc', { body: d.body || '', icon: '/icon-192.png', tag: d.tag || undefined, data: { link: d.link || '/' } }); });
+        reg().then(function (r) { r.showNotification(d.title || 'Hiên', { body: d.body || '', icon: '/icon-192.png', tag: d.tag || undefined, data: { link: d.link || '/' } }); });
       });
       return m;
     });
@@ -120,6 +120,6 @@
   if (supported) reg().catch(function () {});
 })();
 </script>
-<noscript><a href="https://script.google.com/macros/s/AKfycbzdah_cU50A74H2sJx-IYR7vVZAP0_Pn82h3SiTqdPvVFntR4a2Sj8wWzuJ1ll06caHHA/exec">Mở Nướng Hạnh Phúc</a></noscript>
+<noscript><a href="https://script.google.com/macros/s/AKfycbzdah_cU50A74H2sJx-IYR7vVZAP0_Pn82h3SiTqdPvVFntR4a2Sj8wWzuJ1ll06caHHA/exec">Mở Hiên</a></noscript>
 </body>
 </html>
